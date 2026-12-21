@@ -1,79 +1,23 @@
-## Description Courte
-HealthTrack est une application web de suivi de santé hybride (SQL + NoSQL) permettant aux patients de suivre leurs indicateurs de santé (tension, poids, sommeil, activité) et aux médecins de surveiller leurs patients autorisés. Le backend est développé avec Laravel et le frontend avec React.
+# SantéConnect · HealthTrack
 
-## Description du projet
-Plateforme de gestion et d’analyse de données de santé, développée avec Laravel et React, intégrant des fonctionnalités NoSQL pour une meilleure performance et flexibilité.
+Interface de suivi des mesures de santé avec espaces patient et médecin. Le dépôt contient une interface React et une partie du serveur Laravel.
 
-## Prérequis
-- PHP 8.2 ou supérieur
-- Composer
-- Node.js 20.x ou supérieur
-- MySQL 8.0+
-- MongoDB 6.0+
-- Redis 7.0+
+![Écran de connexion de HealthTrack](preview.png)
 
-## Instructions d’Installation
+## Lancer le frontend
 
-### Backend
-1. Ouvrir un terminal et se placer dans le dossier backend :
-   cd backend
-2. Installer les dépendances PHP :
-   composer install
-3. Copier le fichier d’exemple d’environnement et le configurer :
-   cp .env.example .env
-   Modifier le fichier `.env` avec vos identifiants MySQL, MongoDB et Redis.
-4. Générer la clé d’application Laravel :
-   php artisan key:generate
-5. Lancer les migrations MySQL :
-   php artisan migrate
-6. Créer le lien de stockage :
-   php artisan storage:link
-7. Démarrer le serveur de développement Laravel :
-   php artisan serve
+Utilisez Node.js 20 ou plus récent dans une copie de travail locale.
 
-### Frontend
-1. Ouvrir un terminal et se placer dans le dossier frontend :
-   cd frontend
-2. Installer les dépendances Node.js :
-   npm install
-3. Démarrer le serveur de développement React :
-   npm run dev
+```sh
+cd frontend
+npm ci
+npm run dev
+```
 
-## Commandes de Lancement Rapides
-- Lancer le backend :
-    -> cd backend 
-    -> php artisan serve
-- Lancer le frontend :
-    -> cd frontend 
-    -> npm run dev
-  
+Ouvrez l’adresse affichée par Vite. Pour générer les fichiers de production, lancez `npm run build`. Le [client HTTP](frontend/src/services/api.js) utilise `http://localhost:8000/api` par défaut. Configurez `VITE_API_URL` dans `frontend/.env.local` pour changer l’API, puis redémarrez Vite.
 
-## Données de test
+## État du serveur
 
-### Comptes de test (après inscription)
-Utilisez ces comptes pour vos tests :
+Les [routes](backend/routes/api.php) et le [code métier](backend/app/) sont consultables. Les fichiers `backend/composer.json` et `backend/artisan` manquent dans cette version. Les restaurer depuis le projet Laravel original avec sa configuration et ses dépendances avant de lancer le serveur. Sans API, les fonctions connectées, dont l’authentification et les mesures, restent indisponibles.
 
-**Admin :**
-- Email : admin@gmail.com
-- Mot de passe : 12345678
-
-**Patient :**
-- Email : patient1@gmail.com
-- Mot de passe : 12345678
-
-**Docteur :**
-- Email : docteur1@gmail.com
-- Mot de passe : 12345678
-
-### Exemples de mesures
-Lorsque vous ajoutez des mesures, essayez :
-
-**Tension artérielle :**
-- Systolique : 120
-- Diastolique : 80
-
-**Poids :**
-- kg : 70
-
-**Sommeil :**
-- heures : 8
+Utilisez uniquement des données fictives pour les démonstrations.
